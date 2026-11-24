@@ -1,0 +1,56 @@
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            ARENA<span>SPORTS</span>
+        </a>
+
+        <div class="nav-links">
+
+            <a href="/lances">
+                Lances
+            </a>
+
+            <a href="/campeonatos">
+                Campeonatos
+            </a>
+
+            {{#if usuarioLogado}}
+
+                <a href="/perfil">
+                    Minha conta
+                </a>
+
+                <a href="/logout" class="nav-button">
+                    Sair
+                </a>
+
+            {{else}}
+
+                <a href="/login">
+                    Login
+                </a>
+
+                <a href="/cadastro" class="nav-button">
+                    Cadastro
+                </a>
+
+            {{/if}}
+
+            <button
+                type="button"
+                class="theme-toggle"
+                id="alternar-tema"
+                aria-label="Alternar tema"
+            >
+
+                <span id="icone-tema">☀</span>
+
+                <span id="texto-tema">
+                    Tema claro
+                </span>
+
+            </button>
+
+        </div>
+
+    </nav>

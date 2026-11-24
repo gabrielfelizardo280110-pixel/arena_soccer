@@ -1,0 +1,83 @@
+
+<section class="form-container">
+
+    <span class="tag">Faça parte da comunidade</span>
+
+    <h1>Crie sua conta</h1>
+
+    <p>
+        Entre para o universo esportivo da Arena Sports.
+    </p>
+
+    <form action="/cadastro" method="POST">
+
+        <label for="nome">Nome completo</label>
+        <input
+            type="text"
+            id="nome"
+            name="nome"
+            maxlength="100"
+            required
+        >
+
+        <label for="email">Email</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            required
+        >
+
+        <label for="senha">Senha</label>
+        <input
+            type="password"
+            id="senha"
+            name="senha"
+            minlength="8"
+            required
+        >
+
+        <label for="tipo">Tipo de conta</label>
+
+        <select name="tipo" id="tipo" required>
+            <option value="">Selecione</option>
+            <option value="atleta">Atleta</option>
+            <option value="usuario">Usuário comum</option>
+        </select>
+
+        <div id="campo-modalidade" hidden>
+            <label for="modalidade">Modalidade esportiva</label>
+
+            <select name="modalidade" id="modalidade">
+                <option value="">Selecione</option>
+                <option value="Futebol">Futebol</option>
+                <option value="Futsal">Futsal</option>
+                <option value="Basquete">Basquete</option>
+                <option value="Vôlei">Vôlei</option>
+                <option value="Handebol">Handebol</option>
+                <option value="Outra">Outra</option>
+            </select>
+        </div>
+
+        <div id="campo-nascimento" hidden>
+            <label for="dataNascimento">Data de nascimento</label>
+
+            <input
+                type="date"
+                id="dataNascimento"
+                name="dataNascimento"
+            >
+        </div>
+
+        <button class="btn-primary" type="submit">
+            Criar conta
+        </button>
+
+    </form>
+
+    <p>
+        Já possui uma conta?
+        <a href="/login">Entrar</a>
+    </p>
+
+</section>

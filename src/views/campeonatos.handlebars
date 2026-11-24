@@ -1,0 +1,104 @@
+
+<section class="page-heading">
+    <span class="tag">Competições esportivas</span>
+    <h1>Campeonatos</h1>
+    <p>Acompanhe partidas e descubra novas competições.</p>
+</section>
+
+{{#if usuarioLogado}}
+    <section class="section">
+        <div class="section-header">
+            <h2>Organize sua competição</h2>
+        </div>
+
+        <details
+            class="form-toggle"
+            {{#if abrirFormulario}}open{{/if}}
+        >
+            <summary class="btn-primary">
+                + Criar campeonato
+            </summary>
+
+            <form
+                action="/campeonatos/criar"
+                method="POST"
+                class="form-box"
+            >
+                <h2>Novo campeonato</h2>
+
+                <label for="nome">Nome</label>
+                <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    required
+                >
+
+                <label for="modalidade">Modalidade</label>
+                <select name="modalidade" id="modalidade" required>
+                    <option value="Futebol">Futebol</option>
+                    <option value="Futsal">Futsal</option>
+                    <option value="Basquete">Basquete</option>
+                    <option value="Vôlei">Vôlei</option>
+                    <option value="Handebol">Handebol</option>
+                </select>
+
+                <label for="formato">Formato</label>
+                <select name="formato" id="formato" required>
+                    <option value="pontos corridos">Pontos corridos</option>
+                    <option value="mata-mata">Mata-mata</option>
+                    <option value="fase de liga">Fase de liga</option>
+                    <option value="amistoso">Amistoso</option>
+                </select>
+
+                <label for="descricao">Descrição</label>
+                <textarea
+                    name="descricao"
+                    id="descricao"
+                    placeholder="Descreva seu campeonato..."
+                ></textarea>
+
+                <label for="times">Times participantes</label>
+                <textarea
+                    name="times"
+                    id="times"
+                    placeholder="Digite um time por linha"
+                    required
+                ></textarea>
+
+                <button class="btn-primary" type="submit">
+                    Cadastrar campeonato
+                </button>
+            </form>
+        </details>
+    </section>
+{{/if}}
+
+<section class="section">
+    <h2>Competições cadastradas</h2>
+
+    <div class="cards">
+        {{#each campeonatos}}
+            <article class="card">
+                <span class="tag">{{modalidade}}</span>
+
+                <h3>{{nome}}</h3>
+
+                <p>Formato: {{formato}}</p>
+
+                <p>Times participantes: {{Times.length}}</p>
+
+                <p>Partidas cadastradas: {{Partidas.length}}</p>
+
+                <a
+                    href="/campeonatos/{{id}}"
+                    class="btn-outline"
+                >
+                    Acessar campeonato
+                </a>
+            </article>
+        {{else}}
+            <p>Nenhum campeonato cadastrado ainda.</p>
+        {{/each}}
+    </div>
+</section>

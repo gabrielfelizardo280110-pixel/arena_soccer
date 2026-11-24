@@ -1,0 +1,402 @@
+
+<section class="page-heading">
+    <a href="/campeonatos" class="btn-outline">
+        ← Voltar aos campeonatos
+    </a>
+
+    <span class="tag">{{campeonato.modalidade}}</span>
+
+    <h1>{{campeonato.nome}}</h1>
+
+    <p>Formato: {{campeonato.formato}}</p>
+
+    {{#if campeonato.descricao}}
+        <p>{{campeonato.descricao}}</p>
+    {{/if}}
+
+    <p>Status: {{campeonato.status}}</p>
+
+    {{#if ehOrganizador}}
+        <span class="tag">Você é o organizador</span>
+    {{/if}}
+</section>
+
+<section class="section">
+    <h2>Classificação</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Pos.</th>
+                    <th>Time</th>
+                    <th>PTS</th>
+                    <th>J</th>
+                    <th>V</th>
+                    <th>E</th>
+                    <th>D</th>
+                    <th>GP</th>
+                    <th>GC</th>
+                    <th>SG</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {{#each classificacao}}
+                    <tr>
+                        <td>{{@index}}</td>
+                        <td>{{nome}}</td>
+                        <td>{{pontos}}</td>
+                        <td>{{jogos}}</td>
+                        <td>{{vitorias}}</td>
+                        <td>{{empates}}</td>
+                        <td>{{derrotas}}</td>
+                        <td>{{golsPro}}</td>
+                        <td>{{golsContra}}</td>
+                        <td>{{saldo}}</td>
+                    </tr>
+                {{else}}
+                    <tr>
+                        <td colspan="10">Nenhum time cadastrado.</td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+
+    <p>
+        A classificação considera somente partidas encerradas.
+        Vitória vale 3 pontos e empate vale 1 ponto.
+    </p>
+</section>
+
+<section class="section">
+    <h2>Times participantes</h2>
+
+    <div class="cards">
+        {{#each campeonato.Times}}
+            <article class="card">
+                <h3>{{nome}}</h3>
+
+                {{#if sigla}}
+                    <p>{{sigla}}</p>
+                {{/if}}
+
+                <h4>Atletas do time</h4>
+
+                {{#each membros}}
+                    {{#if (eq status "Aceito")}}
+                        <div class="member-item">
+                            <p>
+                                {{Usuario.nome}}
+
+                                {{#if capitao}}
+                                    <span class="tag">Capitão</span>
+                                {{/if}}
+                            </p>
+
+                            {{#if ../../ehOrganizador}}
+                                <form
+                                    action="/campeonatos/times/{{timeId}}/capitao"
+                                    method="POST"
+                                    class="form-box"
+                                >
+                                    <input
+                                        type="hidden"
+                                        name="participacaoId"
+                                        value="{{id}}"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="btn-outline btn-capitao"
+                                    >
+                                        Definir como capitão
+                                    </button>
+                                </form>
+                            {{/if}}
+                        </div>
+                    {{/if}}
+                {{else}}
+                    <p>Nenhum atleta neste time ainda.</p>
+                {{/each}}
+
+                {{#if ../ehOrganizador}}
+                    <hr>
+
+                    <h4>Convidar atleta</h4>
+
+                    <form
+                        action="/campeonatos/times/{{id}}/convidar"
+                        method="POST"
+                        class="form-box"
+                    >
+                        <label>E-mail do atleta</label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="atleta@email.com"
+                            required
+                        >
+
+                        <button type="submit" class="btn-primary">
+                            Enviar convite
+                        </button>
+                    </form>
+
+                    <h4>Solicitações e convites pendentes</h4>
+
+                    {{#each membros}}
+                        {{#if (eq status "Pendente")}}
+                            <div class="member-item">
+                                <p>{{Usuario.nome}}</p>
+                                <p>Origem: {{origem}}</p>
+
+                                {{#if (eq origem "Solicitacao")}}
+                                    <form
+                                        action="/campeonatos/participacoes/{{id}}/responder"
+                                        method="POST"
+                                    >
+                                        <button
+                                            type="submit"
+                                            name="acao"
+                                            value="Aceito"
+                                            class="btn-primary"
+                                        >
+                                            Aceitar solicitação
+                                        </button>
+
+                                        <button
+                                            type="submit"
+                                            name="acao"
+                                            value="Recusado"
+                                            class="btn-outline"
+                                        >
+                                            Recusar solicitação
+                                        </button>
+                                    </form>
+                                {{else}}
+                                    <p>
+                                        Convite enviado. Aguardando resposta do atleta.
+                                    </p>
+                                {{/if}}
+                            </div>
+                        {{/if}}
+                    {{/each}}
+                {{/if}}
+            </article>
+        {{else}}
+            <p>Nenhum time cadastrado neste campeonato.</p>
+        {{/each}}
+    </div>
+</section>
+
+{{#if ehAtleta}}
+    <section class="section">
+        <h2>Convites recebidos</h2>
+
+        <div class="cards">
+            {{#each convitesRecebidos}}
+                <article class="card">
+                    <h3>{{timeNome}}</h3>
+
+                    <p>Você foi convidado para participar deste time.</p>
+
+                    <form
+                        action="/campeonatos/participacoes/{{id}}/responder"
+                        method="POST"
+                        class="form-box"
+                    >
+                        <button
+                            type="submit"
+                            name="acao"
+                            value="Aceito"
+                            class="btn-primary"
+                        >
+                            Aceitar convite
+                        </button>
+
+                        <button
+                            type="submit"
+                            name="acao"
+                            value="Recusado"
+                            class="btn-outline"
+                        >
+                            Recusar convite
+                        </button>
+                    </form>
+                </article>
+            {{else}}
+                <p>Você não possui convites pendentes neste campeonato.</p>
+            {{/each}}
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Solicitar entrada em um time</h2>
+
+        <div class="cards">
+            {{#each timesParaSolicitar}}
+                <article class="card">
+                    <h3>{{nome}}</h3>
+
+                    <form
+                        action="/campeonatos/times/{{id}}/solicitar"
+                        method="POST"
+                    >
+                        <button type="submit" class="btn-primary">
+                            Solicitar entrada
+                        </button>
+                    </form>
+                </article>
+            {{else}}
+                <p>
+                    Você já participa de todos os times disponíveis
+                    ou possui solicitações pendentes.
+                </p>
+            {{/each}}
+        </div>
+    </section>
+{{/if}}
+
+{{#if ehOrganizador}}
+    <section class="section">
+        <h2>Cadastrar partida</h2>
+
+        {{#if campeonato.Times.length}}
+            <form
+                action="/campeonatos/{{campeonato.id}}/partida"
+                method="POST"
+                class="form-box"
+            >
+                <label for="timeCasaId">Time da casa</label>
+
+                <select name="timeCasaId" id="timeCasaId" required>
+                    <option value="">Selecione o time</option>
+
+                    {{#each campeonato.Times}}
+                        <option value="{{id}}">{{nome}}</option>
+                    {{/each}}
+                </select>
+
+                <label for="timeForaId">Time visitante</label>
+
+                <select name="timeForaId" id="timeForaId" required>
+                    <option value="">Selecione o time</option>
+
+                    {{#each campeonato.Times}}
+                        <option value="{{id}}">{{nome}}</option>
+                    {{/each}}
+                </select>
+
+                <label for="data">Data e horário</label>
+
+                <input
+                    type="datetime-local"
+                    name="data"
+                    id="data"
+                    required
+                >
+
+                <label for="grupo">Grupo (opcional)</label>
+
+                <input
+                    type="text"
+                    name="grupo"
+                    id="grupo"
+                    placeholder="Ex.: Grupo A"
+                >
+
+                <button class="btn-primary" type="submit">
+                    Cadastrar partida
+                </button>
+            </form>
+        {{else}}
+            <p>Cadastre pelo menos dois times para criar uma partida.</p>
+        {{/if}}
+    </section>
+{{/if}}
+
+<section class="section">
+    <h2>Partidas do campeonato</h2>
+
+    <div class="cards">
+        {{#each campeonato.Partidas}}
+            <article class="card match-card">
+                <p>Data: {{formatDate data}}</p>
+
+                {{#if grupo}}
+                    <p>{{grupo}}</p>
+                {{/if}}
+
+                <div class="match-score">
+                    <span>{{timeCasa.nome}}</span>
+
+                    <strong>
+                        {{placarCasa}} x {{placarFora}}
+                    </strong>
+
+                    <span>{{timeFora.nome}}</span>
+                </div>
+
+                <p>Status: {{status}}</p>
+
+                {{#if ../ehOrganizador}}
+                    <form
+                        action="/campeonatos/partida/{{id}}/atualizar"
+                        method="POST"
+                        class="form-box"
+                    >
+                        <h3>Atualizar resultado</h3>
+
+                        <label>Placar do time da casa</label>
+
+                        <input
+                            type="number"
+                            name="placarCasa"
+                            min="0"
+                            value="{{placarCasa}}"
+                            required
+                        >
+
+                        <label>Placar do time visitante</label>
+
+                        <input
+                            type="number"
+                            name="placarFora"
+                            min="0"
+                            value="{{placarFora}}"
+                            required
+                        >
+
+                        <label>Status da partida</label>
+
+                        <select name="status" required>
+                            <option value="Agendada"
+                                {{#if (eq status "Agendada")}}selected{{/if}}>
+                                Agendada
+                            </option>
+
+                            <option value="Ao vivo"
+                                {{#if (eq status "Ao vivo")}}selected{{/if}}>
+                                Ao vivo
+                            </option>
+
+                            <option value="Encerrada"
+                                {{#if (eq status "Encerrada")}}selected{{/if}}>
+                                Encerrada
+                            </option>
+                        </select>
+
+                        <button class="btn-primary" type="submit">
+                            Salvar resultado
+                        </button>
+                    </form>
+                {{/if}}
+            </article>
+        {{else}}
+            <p>As partidas ainda não foram cadastradas.</p>
+        {{/each}}
+    </div>
+</section>

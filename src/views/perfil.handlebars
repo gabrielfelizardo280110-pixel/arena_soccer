@@ -1,0 +1,210 @@
+
+<section class="profile-page">
+
+    <div class="profile">
+
+        <div class="profile-avatar">
+            {{#if usuario.fotoPerfil}}
+                <img
+                    src="{{usuario.fotoPerfil}}"
+                    alt="Foto de perfil de {{usuario.nome}}"
+                >
+            {{else}}
+                {{usuario.nome.[0]}}
+            {{/if}}
+        </div>
+
+        <span class="tag">
+            {{#if (eq usuario.tipo "atleta")}}
+                ATLETA
+            {{else}}
+                USUÁRIO
+            {{/if}}
+        </span>
+
+        <h1>{{usuario.nome}}</h1>
+
+        {{#if usuario.modalidade}}
+            <p class="profile-sport">
+                {{usuario.modalidade}}
+            </p>
+        {{/if}}
+
+        {{#if usuario.dataNascimento}}
+            <p class="profile-birthday">
+                <span>Data de nascimento</span>
+                {{formatDate usuario.dataNascimento}}
+
+                {{#if idade}}
+                    · {{idade}} anos
+                {{/if}}
+            </p>
+        {{/if}}
+
+        {{#if usuario.bio}}
+            <div class="profile-bio">{{usuario.bio}}</div>
+        {{else}}
+            <p class="profile-empty-bio">
+                Este usuário ainda não adicionou uma biografia.
+            </p>
+        {{/if}}
+
+        <div class="profile-stats">
+            <div class="profile-stat">
+                <strong>{{publicacoes.length}}</strong>
+                <span>Publicações</span>
+            </div>
+        </div>
+
+        {{#if ehDono}}
+
+            <section class="profile-edit">
+
+                <h2>Editar perfil</h2>
+
+                <form
+                    action="/perfil/editar"
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
+
+                    <label for="fotoPerfil">
+                        Foto de perfil
+                    </label>
+
+                    <input
+                        type="file"
+                        id="fotoPerfil"
+                        name="fotoPerfil"
+                        accept="image/*"
+                    >
+
+                    <label for="bio">
+                        Biografia
+                    </label>
+
+                    <textarea
+                        id="bio"
+                        name="bio"
+                        maxlength="500"
+                        rows="4"
+                        placeholder="Conte um pouco sobre você..."
+                    >{{usuario.bio}}</textarea>
+
+                    <button class="btn-primary" type="submit">
+                        Salvar alterações
+                    </button>
+
+                </form>
+
+            </section>
+
+            <a href="/logout" class="btn-outline">
+                Sair da conta
+            </a>
+
+        {{/if}}
+
+    </div>
+
+    <section class="profile-publications">
+
+        <div class="profile-publications-heading">
+            <h2>Publicações</h2>
+
+            <span>
+                Momentos compartilhados por {{usuario.nome}}
+            </span>
+        </div>
+
+        {{#if publicacoes.length}}
+
+            <div class="profile-posts-grid">
+
+                {{#each publicacoes}}
+
+                    <article class="profile-post-card">
+
+                        <div class="profile-post-media">
+
+                            {{#each arquivos}}
+
+                                {{#if (eq tipoArquivo "imagem")}}
+
+                                    <a
+                                        href="{{arquivo}}"
+                                        target="_blank"
+                                        rel="noopener"
+                                    >
+                                        <img
+                                            src="{{arquivo}}"
+                                            alt="Publicação de {{../../usuario.nome}}"
+                                            loading="lazy"
+                                        >
+                                    </a>
+
+                                {{else}}
+
+                                    <video
+                                        src="{{arquivo}}"
+                                        controls
+                                        preload="metadata"
+                                    ></video>
+
+                                {{/if}}
+
+                            {{else}}
+
+                                <div class="profile-post-placeholder">
+                                    Publicação sem mídia
+                                </div>
+
+                            {{/each}}
+
+                        </div>
+
+                        <div class="profile-post-info">
+
+                            <span>{{modalidade}}</span>
+
+                            <p>{{descricao}}</p>
+
+                            <small>
+                                Jogo em {{formatDate dataJogo}}
+                            </small>
+
+                        </div>
+
+                    </article>
+
+                {{/each}}
+
+            </div>
+
+        {{else}}
+
+            <div class="empty-feed">
+
+                <div class="empty-feed-icon">
+                    ＋
+                </div>
+
+                <h3>Nenhuma publicação ainda</h3>
+
+                <p>
+                    As publicações deste usuário aparecerão aqui.
+                </p>
+
+                {{#if ehDono}}
+                    <a href="/lances/publicar" class="btn-primary">
+                        Criar publicação
+                    </a>
+                {{/if}}
+
+            </div>
+
+        {{/if}}
+
+    </section>
+
+</section>

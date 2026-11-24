@@ -1,0 +1,146 @@
+
+<section class="hero">
+    <span class="tag">O esporte em um só lugar</span>
+
+    <h1>
+        Viva o esporte.<br>
+        Compartilhe seus <span>momentos.</span>
+    </h1>
+
+    <p>
+        Acompanhe campeonatos, descubra novos talentos
+        e compartilhe seus melhores lances esportivos.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="/lances" class="btn-primary">Explorar lances</a>
+        <a href="/campeonatos" class="btn-outline">Ver campeonatos</a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-header">
+        <div>
+            <span class="tag">Acompanhe agora</span>
+            <h2>Jogos ao vivo</h2>
+        </div>
+
+        <a href="/campeonatos">Ver todos →</a>
+    </div>
+
+    <div class="cards">
+        {{#each partidas}}
+            <article class="card">
+                <span class="live">● AO VIVO</span>
+
+                <h3>{{Campeonato.nome}}</h3>
+
+                <div class="score">
+                    <span>{{timeCasa.nome}}</span>
+                    <strong>{{placarCasa}} x {{placarFora}}</strong>
+                    <span>{{timeFora.nome}}</span>
+                </div>
+
+                <a
+                    href="/campeonatos/{{campeonatoId}}"
+                    class="card-link"
+                >
+                    Acompanhar jogo
+                </a>
+            </article>
+        {{else}}
+            <p>Nenhum jogo acontecendo neste momento.</p>
+        {{/each}}
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-header">
+        <div>
+            <span class="tag">Comunidade</span>
+            <h2>Lances recentes</h2>
+        </div>
+
+        <a href="/lances">Ver todos →</a>
+    </div>
+
+    <div class="instagram-feed">
+        {{#each lances}}
+            <article class="post-card">
+
+                <div class="post-header">
+                    <a
+                        href="/perfil/{{Usuario.id}}"
+                        class="post-profile-link"
+                    >
+                        <div class="post-avatar">
+                            {{Usuario.nome.[0]}}
+                        </div>
+                    </a>
+
+                    <div class="post-author">
+                        <a
+                            href="/perfil/{{Usuario.id}}"
+                            class="post-author-link"
+                        >
+                            {{Usuario.nome}}
+                        </a>
+
+                        <span>
+                            {{modalidade}} · {{formatDate dataJogo}}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="post-media-grid">
+                    {{#each arquivos}}
+                        {{#if (eq tipoArquivo "imagem")}}
+                            <img
+                                src="{{arquivo}}"
+                                alt="Imagem da publicação"
+                                class="post-media"
+                                loading="lazy"
+                            >
+                        {{else}}
+                            <video
+                                src="{{arquivo}}"
+                                class="post-media"
+                                controls
+                                preload="metadata"
+                            ></video>
+                        {{/if}}
+                    {{else}}
+                        <div class="media-placeholder">
+                            Nenhuma mídia disponível.
+                        </div>
+                    {{/each}}
+                </div>
+
+                <div class="post-content">
+                    <p class="post-description">
+                        <strong>{{Usuario.nome}}</strong>
+                        {{descricao}}
+                    </p>
+
+                    <div class="post-footer">
+                        <span>{{modalidade}}</span>
+                        <span>{{formatDate dataJogo}}</span>
+                    </div>
+                </div>
+
+            </article>
+        {{else}}
+            <div class="empty-feed">
+                <h3>Nenhum lance publicado ainda</h3>
+
+                <p>
+                    As publicações da comunidade aparecerão aqui.
+                </p>
+
+                <a href="/lances" class="btn-primary">
+                    Explorar lances
+                </a>
+            </div>
+        {{/each}}
+    </div>
+</section>

@@ -1,0 +1,91 @@
+<section class="form-container publish-container">
+
+    <span class="tag">Compartilhe seu talento</span>
+
+    <h1>Criar publicação</h1>
+
+    <p>
+        Compartilhe fotos e vídeos de um momento esportivo
+        com a comunidade.
+    </p>
+
+    <form
+        action="/lances/publicar"
+        method="POST"
+        enctype="multipart/form-data"
+        id="form-publicar-lance"
+    >
+
+        <label for="descricao">
+            Descrição do lance
+        </label>
+
+        <textarea
+            id="descricao"
+            name="descricao"
+            placeholder="Conte um pouco sobre esse momento..."
+            maxlength="2000"
+            required
+        ></textarea>
+
+        <label for="modalidade">
+            Modalidade
+        </label>
+
+        <select id="modalidade" name="modalidade" required>
+            <option value="">Selecione</option>
+            <option>Futebol</option>
+            <option>Futsal</option>
+            <option>Basquete</option>
+            <option>Vôlei</option>
+            <option>Handebol</option>
+            <option>Outra</option>
+        </select>
+
+        <label for="dataJogo">
+            Data do jogo
+        </label>
+
+        <input
+            id="dataJogo"
+            type="date"
+            name="dataJogo"
+            required
+        >
+
+        <label for="arquivos">
+            Fotos e vídeos
+        </label>
+
+        <input
+            id="arquivos"
+            type="file"
+            name="arquivos"
+            accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.avif,.heic,.heif,.tif,.tiff,.mp4,.webm,.mov,.m4v,.avi,.mkv,.mpeg,.mpg,.3gp,.ogv,image/*,video/*"
+            multiple
+            required
+        >
+
+        <small class="form-help">
+            Até 10 arquivos por publicação, com no máximo
+            50 MB por arquivo. Formatos comuns de imagem
+            e vídeo são aceitos.
+        </small>
+
+        <div
+            id="preview-arquivos"
+            class="upload-preview"
+            aria-live="polite"
+        ></div>
+
+        <button type="submit" class="btn-primary">
+            Publicar
+        </button>
+
+        <a href="/lances" class="btn-cancel">
+            Cancelar
+        </a>
+
+    </form>
+
+</section>

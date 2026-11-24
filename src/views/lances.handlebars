@@ -1,0 +1,207 @@
+<section class="page-heading lances-heading">
+
+    <span class="tag">Comunidade esportiva</span>
+
+    <h1>Seu esporte. Seus momentos.</h1>
+
+    <p>
+        Descubra jogadas, habilidades e momentos compartilhados
+        pela comunidade Arena Sports.
+    </p>
+
+</section>
+
+<div class="feed-toolbar">
+
+    <div>
+        <h2>Publicações</h2>
+
+        <p>Acompanhe os melhores momentos da comunidade.</p>
+    </div>
+
+    {{#if usuarioLogado}}
+
+        <a href="/lances/publicar" class="btn-primary">
+            ＋ Criar publicação
+        </a>
+
+    {{/if}}
+
+</div>
+
+<form action="/lances" method="GET" class="filter-form feed-filters">
+
+    <select name="modalidade">
+
+        <option value="">Todas as modalidades</option>
+
+        <option value="Futebol" {{#if (eq modalidade "Futebol")}}selected{{/if}}>
+            Futebol
+        </option>
+
+        <option value="Futsal" {{#if (eq modalidade "Futsal")}}selected{{/if}}>
+            Futsal
+        </option>
+
+        <option value="Basquete" {{#if (eq modalidade "Basquete")}}selected{{/if}}>
+            Basquete
+        </option>
+
+        <option value="Vôlei" {{#if (eq modalidade "Vôlei")}}selected{{/if}}>
+            Vôlei
+        </option>
+
+        <option value="Handebol" {{#if (eq modalidade "Handebol")}}selected{{/if}}>
+            Handebol
+        </option>
+
+        <option value="Outra" {{#if (eq modalidade "Outra")}}selected{{/if}}>
+            Outra
+        </option>
+
+    </select>
+
+    <input type="date" name="data" value="{{data}}">
+
+    <button type="submit" class="btn-primary">
+        Filtrar
+    </button>
+
+    <a href="/lances" class="btn-clear-filter">
+        Limpar
+    </a>
+
+</form>
+
+<div class="instagram-feed">
+
+    {{#each lances}}
+
+        <article class="post-card">
+
+            <header class="post-header">
+
+                <a
+                    href="/perfil/{{this.Usuario.id}}"
+                    class="post-avatar post-profile-link"
+                    title="Ver perfil de {{this.Usuario.nome}}"
+                >
+                    {{this.Usuario.nome.[0]}}
+                </a>
+
+                <div class="post-author">
+
+                    <a
+                        href="/perfil/{{this.Usuario.id}}"
+                        class="post-author-link"
+                    >
+                        <strong>{{this.Usuario.nome}}</strong>
+                    </a>
+
+                    <span>
+                        {{this.modalidade}} · {{formatDate this.dataJogo}}
+                    </span>
+
+                </div>
+
+                <span class="post-tag">
+                    Lance
+                </span>
+
+            </header>
+
+            <div class="post-media-grid">
+
+                {{#each this.arquivos}}
+
+                    {{#if (eq this.tipoArquivo "imagem")}}
+
+                        <a
+                            href="{{this.arquivo}}"
+                            target="_blank"
+                            rel="noopener"
+                            class="post-media-link"
+                        >
+
+                            <img
+                                src="{{this.arquivo}}"
+                                class="post-media"
+                                alt="Imagem publicada no lance"
+                                loading="lazy"
+                            >
+
+                        </a>
+
+                    {{else}}
+
+                        <video
+                            src="{{this.arquivo}}"
+                            class="post-media"
+                            controls
+                            playsinline
+                            preload="metadata"
+                        >
+                            Seu navegador não consegue reproduzir este vídeo.
+                        </video>
+
+                    {{/if}}
+
+                {{/each}}
+
+            </div>
+
+            <div class="post-content">
+
+                <p class="post-description">
+
+                    <a
+                        href="/perfil/{{this.Usuario.id}}"
+                        class="post-author-link"
+                    >
+                        <strong>{{this.Usuario.nome}}</strong>
+                    </a>
+
+                    {{this.descricao}}
+
+                </p>
+
+                <div class="post-footer">
+
+                    <span>{{this.modalidade}}</span>
+
+                    <span>
+                        Jogo em {{formatDate this.dataJogo}}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    {{else}}
+
+        <div class="empty-feed">
+
+            <div class="empty-feed-icon">＋</div>
+
+            <h3>Ainda não há publicações</h3>
+
+            <p>
+                Quando alguém compartilhar um lance,
+                ele aparecerá aqui.
+            </p>
+
+            {{#if usuarioLogado}}
+
+                <a href="/lances/publicar" class="btn-primary">
+                    Publicar primeiro lance
+                </a>
+
+            {{/if}}
+
+        </div>
+
+    {{/each}}
+
+</div>
