@@ -174,9 +174,10 @@ router.post('/login', async (req, res) => {
         const { email, senha } = req.body;
 
         if (!email || !senha) {
-            return res.status(400).send(
-                'Informe seu email e sua senha.'
-            );
+            return res.status(400).render('login', {
+                mensagemErro: 'Informe seu e-mail e sua senha.',
+                emailDigitado: email || ''
+            });
         }
 
         const usuario = await Usuario.findOne({
@@ -186,9 +187,10 @@ router.post('/login', async (req, res) => {
         });
 
         if (!usuario) {
-            return res.status(401).send(
-                'Email ou senha incorretos.'
-            );
+            return res.status(401).render('login', {
+                mensagemErro: 'E-mail ou senha incorretos. Verifique seus dados e tente novamente.',
+                emailDigitado: email
+            });
         }
 
         const senhaCorreta = await bcrypt.compare(
@@ -197,9 +199,10 @@ router.post('/login', async (req, res) => {
         );
 
         if (!senhaCorreta) {
-            return res.status(401).send(
-                'Email ou senha incorretos.'
-            );
+            return res.status(401).render('login', {
+                mensagemErro: 'E-mail ou senha incorretos. Verifique seus dados e tente novamente.',
+                emailDigitado: email
+            });
         }
 
         req.session.usuarioId = usuario.id;
@@ -209,9 +212,10 @@ router.post('/login', async (req, res) => {
     } catch (erro) {
         console.error('Erro no login:', erro);
 
-        res.status(500).send(
-            'Erro ao realizar login.'
-        );
+        res.status(500).render('login', {
+            mensagemErro: 'Ocorreu um erro ao realizar o login. Tente novamente.',
+            emailDigitado: req.body.email || ''
+        });
     }
 });
 
